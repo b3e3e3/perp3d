@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://t8mfibmmtpgw"]
+
+[ext_resource type="Script" uid="uid://d1ekmwy3xryjc" path="res://player.gd" id="1_a202f"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+size = Vector3(10, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(10, 0.2, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_r3fl7"]
+bake_interval = 0.05
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 0, 0, 0, 0, 0, 4.676, -0.091, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
+albedo_color = Color(1, 0.18039216, 0.5019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Curve3D" id="Curve3D_i5arm"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -3, 1, 5, 0, 0, 0, 0, 0, 0, -3, 1, -5),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Node3D" type="Node3D" unique_id=418859380]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1440157015]
+environment = SubResource("Environment_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1194441541]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=886434074]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=601722391]
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=937105756]
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="Path1" type="Path3D" parent="StaticBody3D" unique_id=1478080654]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_r3fl7")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="StaticBody3D/Path1" unique_id=1149601846]
+transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, -5, 0, 0)
+loop = false
+script = ExtResource("1_a202f")
+speed = 0.03
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/Path1/PathFollow3D" unique_id=509864656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_jka67")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=809419108]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1268624780]
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1655170148]
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="Path2" type="Path3D" parent="StaticBody3D2" unique_id=5321533]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3113416e-07, -1, -3)
+curve = SubResource("Curve3D_i5arm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3, 4)
