@@ -33,6 +33,12 @@ debug_switch={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="Environment"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Transition"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
