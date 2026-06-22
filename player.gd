@@ -45,9 +45,7 @@ func try_move(move: float, delta: float):
 		velocity.x = move_toward(velocity.x, move, move_delta)
 	
 	cast.target_position = collision_margin * sign(velocity.x) * Vector3.FORWARD
-	print(cast.target_position)
 	if cast.is_colliding():
-		print(cast.get_collider(0).name)
 		velocity.x = 0.0
 	
 	progress += velocity.x * delta
