@@ -1,52 +1,53 @@
 extends PathFollow3D
-class_name Player
+
+@export var body: CharacterBody3D
+@export var speed: float = 5.0
+@export var jump_force: float = 5.0
+@export var accel: float = 1.5
+@export var decel: float = 1.5
+@export_flags_3d_physics var collision_mask: int
+
+@onready var col_cast: ShapeCast3D = %CollisionCast
+
+var collision_margin: float = 0.15
+var velocity: Vector3
 
 
-@export var speed: float = 0.05
+func _ready() -> void:
+	col_cast.collision_mask = collision_mask
 
-@onready var current_path: Path3D = %Path1 # DEBUG
+func _physics_process(delta: float) -> void:
+	var input := Input.get_axis(&"move_left", &"move_right")
 
-var mat: Material # DEBUG
+	apply_gravity(delta)
 
+	try_move(input * speed, delta)
+	if Input.is_action_just_pressed(&"jump"):
+		jump()
 
-func _ready():
-	mat = %DebugPlayerMesh.material_override
-	%DebugPlayerMesh.material_override = null
+	body.move_and_slide()
 
-func _process(_delta: float) -> void:
-	_process_movement()	
-	_process_transition_areas()
+func apply_gravity(delta: float) -> void:
+	if body.is_on_floor(): return
+	body.velocity += body.get_gravity() * delta
 
-func _process_movement() -> void:
-	var move := Input.get_axis(&"move_left", &"move_right")
-	progress += speed * move # TODO: body movement and not frame-dependent shit move like this
+func jump() -> void:
+	if not body.is_on_floor(): return
+	body.velocity.y = jump_force
 
-func _process_transition_areas() -> void:
-	# find path transitions by checking for overlapping areas (collision mask filters out the right areas)
-	var trans_areas: Array = %TransitionDetectorArea.get_overlapping_areas()
+func try_move(move: float, delta: float):
+	if velocity.x + move == 0.0: return
+
+	var move_delta := delta * (decel if move == 0.0 else accel)
+	if move_delta == 0.0:
+		velocity.x = move
+	else:
+		velocity.x = move_toward(velocity.x, move, move_delta)
 	
-	# DEBUG: update visuals
-	%DebugPlayerMesh.material_override = null if trans_areas.is_empty() else mat
-
-	if trans_areas.is_empty(): return
+	col_cast.target_position = collision_margin * sign(velocity.x) * Vector3.FORWARD
+	print(col_cast.target_position)
+	if col_cast.is_colliding():
+		print(col_cast.get_collider(0).name)
+		velocity.x = 0.0
 	
-	var area: Area3D = trans_areas[0]
-	if not _is_valid_transition_area(area): return
-	
-	# get path metadata from transition area
-	var path: Path3D = area.get_node(area.get_meta(&"path"))
-	
-	# DEBUG: switch track when key pressed
-	if Input.is_action_just_pressed(&"debug_switch"):
-		switch_track(path)
-
-func _is_valid_transition_area(area: Area3D):
-	return area.has_meta(&"path")
-
-func switch_track(new_path: Path3D):
-	var new_progress := new_path.curve.get_closest_offset(global_position)
-
-	reparent(new_path)
-
-	current_path = new_path
-	progress = new_progress
+	progress += velocity.x * delta
