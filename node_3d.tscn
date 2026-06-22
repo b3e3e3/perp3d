@@ -72,19 +72,21 @@ environment = SubResource("Environment_a0tk4")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=886434074]
+[node name="Track1" type="StaticBody3D" parent="." unique_id=886434074]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=601722391]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track1" unique_id=601722391]
 mesh = SubResource("BoxMesh_noarx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=937105756]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1" unique_id=937105756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10217595, 0)
 shape = SubResource("WorldBoundaryShape3D_noarx")
+debug_color = Color(0, 0.5950001, 0.7, 1)
 
-[node name="Path1" type="Path3D" parent="StaticBody3D" unique_id=1478080654]
+[node name="Path1" type="Path3D" parent="Track1" unique_id=1478080654]
 unique_name_in_owner = true
 curve = SubResource("Curve3D_r3fl7")
 
-[node name="PlayerFollow" type="PathFollow3D" parent="StaticBody3D/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
+[node name="PlayerFollow" type="PathFollow3D" parent="Track1/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
 transform = Transform3D(0.99999434, 0, 0, 0, 0.99999815, 0, 0, 0, 0.9999941, -5, 0.4, 0)
 v_offset = 0.4
@@ -96,74 +98,75 @@ accel = 20.0
 decel = 0.0
 collision_mask = 1
 
-[node name="TransitionDetectorArea" type="Area3D" parent="StaticBody3D/Path1/PlayerFollow" unique_id=1989003529]
+[node name="TransitionDetectorArea" type="Area3D" parent="Track1/Path1/PlayerFollow" unique_id=1989003529]
 unique_name_in_owner = true
 transform = Transform3D(1.000001, 0, 0, 0, 1.000001, 0, 0, 0, 1.0000004, 0, 0, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/PlayerFollow/TransitionDetectorArea" unique_id=1546625425]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/PlayerFollow/TransitionDetectorArea" unique_id=1546625425]
 shape = SubResource("BoxShape3D_a202f")
+debug_color = Color(0.03529412, 0.7019608, 0, 1)
 
-[node name="PlayerBody" type="CharacterBody3D" parent="StaticBody3D/Path1/PlayerFollow" unique_id=723129327]
+[node name="PlayerBody" type="CharacterBody3D" parent="Track1/Path1/PlayerFollow" unique_id=723129327]
 collision_layer = 2
 
-[node name="DebugPlayerMesh" type="MeshInstance3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=509864656]
+[node name="DebugPlayerMesh" type="MeshInstance3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=509864656]
 unique_name_in_owner = true
 transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_a202f")
 mesh = SubResource("BoxMesh_jka67")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=820508748]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=820508748]
 shape = SubResource("BoxShape3D_jka67")
 
-[node name="CollisionCast" type="ShapeCast3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=874694705]
+[node name="CollisionCast" type="ShapeCast3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=874694705]
 unique_name_in_owner = true
 shape = SubResource("BoxShape3D_uh2c0")
 target_position = Vector3(0.3, 0, 0)
 
-[node name="TransitionArea" type="Area3D" parent="StaticBody3D/Path1" unique_id=1696100916]
+[node name="TransitionArea" type="Area3D" parent="Track1/Path1" unique_id=1696100916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4515593, 0)
 collision_layer = 4
 collision_mask = 0
-metadata/path = NodePath("../../../StaticBody3D2/Path2")
+metadata/path = NodePath("../../../Track2/Path2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/TransitionArea" unique_id=1350844801]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/TransitionArea" unique_id=1350844801]
 shape = SubResource("BoxShape3D_noarx")
 debug_color = Color(1, 0.90000004, 0, 1)
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=809419108]
+[node name="Track2" type="StaticBody3D" parent="." unique_id=809419108]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 1, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1268624780]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track2" unique_id=1268624780]
 mesh = SubResource("BoxMesh_noarx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1655170148]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track2" unique_id=1655170148]
 shape = SubResource("BoxShape3D_a0tk4")
 
-[node name="Path2" type="Path3D" parent="StaticBody3D2" unique_id=5321533]
+[node name="Path2" type="Path3D" parent="Track2" unique_id=5321533]
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3113416e-07, -1, -3)
 curve = SubResource("Curve3D_i5arm")
 
-[node name="TransitionArea" type="Area3D" parent="StaticBody3D2/Path2" unique_id=1051665553]
+[node name="TransitionArea" type="Area3D" parent="Track2/Path2" unique_id=1051665553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.3867878, 0)
 collision_layer = 4
 collision_mask = 0
-metadata/path = NodePath("../../../StaticBody3D/Path1")
+metadata/path = NodePath("../../../Track1/Path1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2/Path2/TransitionArea" unique_id=1995298947]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track2/Path2/TransitionArea" unique_id=1995298947]
 shape = SubResource("BoxShape3D_r3fl7")
 debug_color = Color(1, 0.90000004, 0, 1)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3, 4)
 
-[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=540279395]
+[node name="Obstacle" type="StaticBody3D" parent="." unique_id=540279395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54717433, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=586887269]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle" unique_id=586887269]
 shape = SubResource("BoxShape3D_i5arm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=1822317327]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle" unique_id=1822317327]
 mesh = SubResource("BoxMesh_wc5p8")
