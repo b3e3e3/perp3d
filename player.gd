@@ -7,14 +7,14 @@ extends PathFollow3D
 @export var decel: float = 1.5
 @export_flags_3d_physics var collision_mask: int
 
-@onready var col_cast: ShapeCast3D = %CollisionCast
+@onready var cast: ShapeCast3D = %CollisionCast
 
 var collision_margin: float = 0.15
 var velocity: Vector3
 
 
 func _ready() -> void:
-	col_cast.collision_mask = collision_mask
+	cast.collision_mask = collision_mask
 
 func _physics_process(delta: float) -> void:
 	var input := Input.get_axis(&"move_left", &"move_right")
@@ -44,10 +44,10 @@ func try_move(move: float, delta: float):
 	else:
 		velocity.x = move_toward(velocity.x, move, move_delta)
 	
-	col_cast.target_position = collision_margin * sign(velocity.x) * Vector3.FORWARD
-	print(col_cast.target_position)
-	if col_cast.is_colliding():
-		print(col_cast.get_collider(0).name)
+	cast.target_position = collision_margin * sign(velocity.x) * Vector3.FORWARD
+	print(cast.target_position)
+	if cast.is_colliding():
+		print(cast.get_collider(0).name)
 		velocity.x = 0.0
 	
 	progress += velocity.x * delta
