@@ -10,8 +10,8 @@ var mat: Material # DEBUG
 
 
 func _ready():
-	mat = $MeshInstance3D.material_override
-	$MeshInstance3D.material_override = null
+	mat = %DebugPlayerMesh.material_override
+	%DebugPlayerMesh.material_override = null
 
 func _process(_delta: float) -> void:
 	_process_movement()	
@@ -26,7 +26,7 @@ func _process_transition_areas() -> void:
 	var trans_areas: Array = %TransitionDetectorArea.get_overlapping_areas()
 	
 	# DEBUG: update visuals
-	$MeshInstance3D.material_override = null if trans_areas.is_empty() else mat
+	%DebugPlayerMesh.material_override = null if trans_areas.is_empty() else mat
 
 	if trans_areas.is_empty(): return
 	

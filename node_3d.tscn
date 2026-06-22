@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t8mfibmmtpgw"]
 
-[ext_resource type="Script" uid="uid://d1ekmwy3xryjc" path="res://player.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://df7gm6416fh8m" path="res://new_player.gd" id="1_a202f"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -18,16 +18,18 @@ glow_enabled = true
 [sub_resource type="BoxMesh" id="BoxMesh_noarx"]
 size = Vector3(10, 0.2, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
-size = Vector3(10, 0.2, 1)
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
 
 [sub_resource type="Curve3D" id="Curve3D_r3fl7"]
 bake_interval = 0.05
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 0, 0, 0, 0, 0, 4.676, -0.091, 0),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 0, 0, -2.29, 0, 0, 5, 0, 0),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+size = Vector3(0.6, 0.6, 0.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
 albedo_color = Color(1, 0.18039216, 0.5019608, 1)
@@ -35,11 +37,17 @@ albedo_color = Color(1, 0.18039216, 0.5019608, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_jka67"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
-size = Vector3(0.6, 0.6, 0.6)
+[sub_resource type="BoxShape3D" id="BoxShape3D_jka67"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uh2c0"]
+size = Vector3(0.1, 0.4, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
 size = Vector3(1, 0.8311157, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(10, 0.2, 1)
 
 [sub_resource type="Curve3D" id="Curve3D_i5arm"]
 _data = {
@@ -51,6 +59,10 @@ point_count = 2
 [sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
 size = Vector3(1, 0.8311157, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5arm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wc5p8"]
+
 [node name="Node3D" type="Node3D" unique_id=418859380]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1440157015]
@@ -61,37 +73,54 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=886434074]
-collision_layer = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=601722391]
 mesh = SubResource("BoxMesh_noarx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=937105756]
-shape = SubResource("BoxShape3D_a0tk4")
+shape = SubResource("WorldBoundaryShape3D_noarx")
 
 [node name="Path1" type="Path3D" parent="StaticBody3D" unique_id=1478080654]
 unique_name_in_owner = true
 curve = SubResource("Curve3D_r3fl7")
 
-[node name="Player" type="PathFollow3D" parent="StaticBody3D/Path1" unique_id=1149601846]
-transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, -4.996238, 0.3999823, 1.6442996e-10)
+[node name="PlayerFollow" type="PathFollow3D" parent="StaticBody3D/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+transform = Transform3D(0.99999434, 0, 0, 0, 0.99999815, 0, 0, 0, 0.9999941, -5, 0.4, 0)
 v_offset = 0.4
 loop = false
 script = ExtResource("1_a202f")
-speed = 0.03
+body = NodePath("PlayerBody")
+speed = 6.0
+accel = 20.0
+decel = 0.0
+collision_mask = 1
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/Path1/Player" unique_id=509864656]
-material_override = SubResource("StandardMaterial3D_a202f")
-mesh = SubResource("BoxMesh_jka67")
-
-[node name="TransitionDetectorArea" type="Area3D" parent="StaticBody3D/Path1/Player" unique_id=1989003529]
+[node name="TransitionDetectorArea" type="Area3D" parent="StaticBody3D/Path1/PlayerFollow" unique_id=1989003529]
 unique_name_in_owner = true
 transform = Transform3D(1.000001, 0, 0, 0, 1.000001, 0, 0, 0, 1.0000004, 0, 0, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/Player/TransitionDetectorArea" unique_id=1546625425]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/PlayerFollow/TransitionDetectorArea" unique_id=1546625425]
 shape = SubResource("BoxShape3D_a202f")
+
+[node name="PlayerBody" type="CharacterBody3D" parent="StaticBody3D/Path1/PlayerFollow" unique_id=723129327]
+collision_layer = 2
+
+[node name="DebugPlayerMesh" type="MeshInstance3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=509864656]
+unique_name_in_owner = true
+transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_jka67")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=820508748]
+shape = SubResource("BoxShape3D_jka67")
+
+[node name="CollisionCast" type="ShapeCast3D" parent="StaticBody3D/Path1/PlayerFollow/PlayerBody" unique_id=874694705]
+unique_name_in_owner = true
+shape = SubResource("BoxShape3D_uh2c0")
+target_position = Vector3(0.3, 0, 0)
 
 [node name="TransitionArea" type="Area3D" parent="StaticBody3D/Path1" unique_id=1696100916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4515593, 0)
@@ -129,3 +158,12 @@ debug_color = Color(1, 0.90000004, 0, 1)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3, 4)
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=540279395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54717433, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=586887269]
+shape = SubResource("BoxShape3D_i5arm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=1822317327]
+mesh = SubResource("BoxMesh_wc5p8")
