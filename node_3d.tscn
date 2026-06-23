@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://t8mfibmmtpgw"]
 
 [ext_resource type="Script" uid="uid://df7gm6416fh8m" path="res://player.gd" id="1_a202f"]
+[ext_resource type="Resource" uid="uid://cdiir6vtvwhpd" path="res://camera_tween.tres" id="2_jka67"]
+[ext_resource type="ArrayMesh" uid="uid://bnj7irgnmsojc" path="res://arrow.blend" id="2_noarx"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_jka67"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_i5arm"]
+[ext_resource type="Script" uid="uid://v8xbm0vvkg0l" path="res://player_physics.gd" id="6_i5arm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,10 +20,13 @@ sky = SubResource("Sky_noarx")
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
-size = Vector3(10, 0.2, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
+transparency = 1
+no_depth_test = true
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+transparency = 1
+no_depth_test = true
 
 [sub_resource type="Curve3D" id="Curve3D_r3fl7"]
 bake_interval = 0.05
@@ -27,6 +35,20 @@ _data = {
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
+
+[sub_resource type="Resource" id="Resource_57dtn"]
+script = ExtResource("6_i5arm")
+speed = 6.0
+accel = 10.0
+decel = -1.0
+metadata/_custom_type_script = "uid://v8xbm0vvkg0l"
+
+[sub_resource type="Resource" id="Resource_5nruv"]
+script = ExtResource("6_i5arm")
+speed = 6.0
+accel = 10.0
+decel = 0.5
+metadata/_custom_type_script = "uid://v8xbm0vvkg0l"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
 albedo_color = Color(1, 0.18039216, 0.5019608, 1)
@@ -44,7 +66,12 @@ size = Vector3(0.4, 0.4, 0.4)
 size = Vector3(0.6, 0.6, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
-size = Vector3(1, 0.8311157, 1)
+size = Vector3(1.4648438, 1.7003937, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+size = Vector3(10, 0.2, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
 size = Vector3(10, 0.2, 1)
@@ -56,14 +83,15 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
-size = Vector3(1, 0.8311157, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_i5arm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wc5p8"]
 
 [node name="Node3D" type="Node3D" unique_id=418859380]
+
+[node name="CameraTarget" type="StaticBody3D" parent="." unique_id=1724736746]
+unique_name_in_owner = true
+transform = Transform3D(0.9999941, 0, -1.0658141e-14, 0, 0.99999815, 0, -1.0658141e-14, 0, 0.99999434, -5, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1440157015]
 environment = SubResource("Environment_a0tk4")
@@ -72,7 +100,177 @@ environment = SubResource("Environment_a0tk4")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
+physics_interpolation_mode = 1
+transform = Transform3D(0.99995047, 2.4286803e-05, -8.3429506e-05, -5.129296e-09, 0.96004605, 0.2794217, 8.689747e-05, -0.27941754, 0.96006024, -5.000584, 2.1559517, 7.440422)
+top_level = true
+fov = 37.849285
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1449214481]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_jka67")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="HorizontalCam" type="Node3D" parent="." unique_id=1990931278 node_paths=PackedStringArray("follow_target", "look_at_target")]
+unique_name_in_owner = true
+transform = Transform3D(0.99995047, 2.4286803e-05, -8.3429506e-05, -5.129296e-09, 0.96004605, 0.2794217, 8.689747e-05, -0.27941754, 0.96006024, -5.000584, 2.1559517, 7.440422)
+top_level = true
+script = ExtResource("4_i5arm")
+priority = 10
+follow_mode = 5
+follow_target = NodePath("../CameraTarget")
+look_at_mode = 2
+look_at_target = NodePath("../CameraTarget")
+tween_resource = ExtResource("2_jka67")
+follow_offset = Vector3(0, 0.2, 0.72)
+follow_damping = true
+follow_distance = 7.0
+dead_zone_width = 0.113
+dead_zone_height = 0.132
+spring_length = 7.0
+look_at_damping = true
+look_at_damping_value = 0.1
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="VerticalCam" type="Node3D" parent="." unique_id=311720074 node_paths=PackedStringArray("follow_target", "look_at_target")]
+unique_name_in_owner = true
+transform = Transform3D(-0.46267363, -0.4491213, 0.7643341, 0.00080137694, 0.86195004, 0.5069713, -0.88651776, 0.23517558, -0.3984477, -0.41399574, 3.0418277, -2.390686)
+top_level = true
+script = ExtResource("4_i5arm")
+follow_mode = 5
+follow_target = NodePath("../CameraTarget")
+look_at_mode = 2
+look_at_target = NodePath("../CameraTarget")
+tween_resource = ExtResource("2_jka67")
+follow_damping = true
+follow_distance = 6.0
+dead_zone_width = 0.113
+dead_zone_height = 0.132
+vertical_rotation_offset = 0.3490658503988659
+horizontal_rotation_offset = -1.5707963267948966
+spring_length = 6.0
+collision_mask = 0
+look_at_damping = true
+look_at_damping_value = 0.1
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Arrows" type="Node3D" parent="." unique_id=1709535048]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+
+[node name="ArrowVer" type="Node3D" parent="Arrows" unique_id=409979694]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.4092089, 0)
+
+[node name="Label" type="Label3D" parent="Arrows/ArrowVer" unique_id=390900296]
+transform = Transform3D(0.49999997, 2.980233e-08, 3.2292427e-09, -2.9802322e-08, 0.5, -1.0430813e-07, -3.2292409e-09, 1.2712553e-07, 0.5, 0.5148308, 0.402547, -0.06745672)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+modulate = Color(0.7014189, 0.37003586, 0.8267209, 1)
+text = "Press E"
+
+[node name="Mesh" type="MeshInstance3D" parent="Arrows/ArrowVer" unique_id=1076090509]
+transform = Transform3D(0.06556484, -0.00637432, 0.49564168, -0.46878445, 0.1616589, 0.06409112, -0.16106659, -0.47310215, 0.015221992, 0.44000003, 0.078223586, 0.08793926)
+material_override = SubResource("StandardMaterial3D_a0tk4")
+cast_shadow = 0
+mesh = ExtResource("2_noarx")
+
+[node name="ArrowHor" type="Node3D" parent="Arrows" unique_id=1950669878]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.95920885, 0)
+
+[node name="Label" type="Label3D" parent="Arrows/ArrowHor" unique_id=1532867983]
+transform = Transform3D(0.5, -2.1162107e-16, -1.0577807e-08, 3.9165245e-22, 0.5, -1.0003051e-08, 1.0577807e-08, 1.0003051e-08, 0.5, 0.31109586, 0.402547, -0.06745672)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+modulate = Color(0.7014189, 0.37003586, 0.8267209, 1)
+text = "Press E"
+
+[node name="Mesh" type="MeshInstance3D" parent="Arrows/ArrowHor" unique_id=686524775]
+transform = Transform3D(0.43172932, 0.25220984, -1.1195048e-08, -0.25220984, 0.43172932, 7.722889e-09, 1.3562039e-08, -1.0213892e-09, 0.5, -5.684342e-14, 0, 0.44000006)
+material_override = SubResource("StandardMaterial3D_noarx")
+cast_shadow = 0
+mesh = ExtResource("2_noarx")
+
 [node name="Track1" type="StaticBody3D" parent="." unique_id=886434074]
+
+[node name="Path1" type="Path3D" parent="Track1" unique_id=1478080654]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_r3fl7")
+
+[node name="Player" type="PathFollow3D" parent="Track1/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
+transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, -5, 0, 0)
+loop = false
+script = ExtResource("1_a202f")
+body = NodePath("PlayerBody")
+ground_physics = SubResource("Resource_57dtn")
+air_physics = SubResource("Resource_5nruv")
+collision_mask = 1
+
+[node name="PlayerBody" type="CharacterBody3D" parent="Track1/Path1/Player" unique_id=723129327]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 2
+
+[node name="DebugPlayerMesh" type="MeshInstance3D" parent="Track1/Path1/Player/PlayerBody" unique_id=509864656]
+unique_name_in_owner = true
+transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, 0, 0.4, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_jka67")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/Player/PlayerBody" unique_id=820508748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_jka67")
+
+[node name="CollisionCast" type="ShapeCast3D" parent="Track1/Path1/Player/PlayerBody" unique_id=874694705]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_uh2c0")
+target_position = Vector3(0.3, 0, 0)
+max_results = 2
+
+[node name="TransitionDetectorArea" type="Area3D" parent="Track1/Path1/Player/PlayerBody" unique_id=1989003529]
+unique_name_in_owner = true
+transform = Transform3D(1.000001, 0, 3.5527137e-15, 0, 1.000001, 0, 0, 0, 1.0000004, 0, 0.4, 0)
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" unique_id=1546625425]
+shape = SubResource("BoxShape3D_a202f")
+debug_color = Color(0.03529412, 0.7019608, 0, 1)
+
+[node name="ArrowsTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" unique_id=1134999798]
+remote_path = NodePath("../../../../../Arrows")
+update_rotation = false
+update_scale = false
+
+[node name="CamTargetTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" unique_id=2041233425]
+remote_path = NodePath("../../../../../CameraTarget")
+update_rotation = false
+update_scale = false
+
+[node name="TransitionArea" type="Area3D" parent="Track1/Path1" unique_id=1696100916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4515593, 0)
+collision_layer = 4
+collision_mask = 0
+metadata/path1 = NodePath("..")
+metadata/path2 = NodePath("../../../Track2/Path2")
+metadata/path1_dir = "right"
+metadata/path2_dir = "left"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/TransitionArea" unique_id=1350844801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43463898, 0)
+shape = SubResource("BoxShape3D_noarx")
+debug_color = Color(1, 0.90000004, 0, 1)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Track1" unique_id=601722391]
 mesh = SubResource("BoxMesh_noarx")
@@ -81,60 +279,6 @@ mesh = SubResource("BoxMesh_noarx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10217595, 0)
 shape = SubResource("WorldBoundaryShape3D_noarx")
 debug_color = Color(0, 0.5950001, 0.7, 1)
-
-[node name="Path1" type="Path3D" parent="Track1" unique_id=1478080654]
-unique_name_in_owner = true
-curve = SubResource("Curve3D_r3fl7")
-
-[node name="PlayerFollow" type="PathFollow3D" parent="Track1/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
-unique_name_in_owner = true
-transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, -5, 0.4, 0)
-v_offset = 0.4
-loop = false
-script = ExtResource("1_a202f")
-body = NodePath("PlayerBody")
-speed = 6.0
-accel = 20.0
-decel = 0.0
-collision_mask = 1
-
-[node name="PlayerBody" type="CharacterBody3D" parent="Track1/Path1/PlayerFollow" unique_id=723129327]
-collision_layer = 2
-
-[node name="DebugPlayerMesh" type="MeshInstance3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=509864656]
-unique_name_in_owner = true
-transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, 0, 0, 0)
-material_override = SubResource("StandardMaterial3D_a202f")
-mesh = SubResource("BoxMesh_jka67")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=820508748]
-shape = SubResource("BoxShape3D_jka67")
-
-[node name="CollisionCast" type="ShapeCast3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=874694705]
-unique_name_in_owner = true
-shape = SubResource("BoxShape3D_uh2c0")
-target_position = Vector3(0.3, 0, 0)
-max_results = 2
-
-[node name="TransitionDetectorArea" type="Area3D" parent="Track1/Path1/PlayerFollow/PlayerBody" unique_id=1989003529]
-unique_name_in_owner = true
-transform = Transform3D(1.000001, 0, 3.5527137e-15, 0, 1.000001, 0, 0, 0, 1.0000004, 0, 0, 0)
-collision_layer = 2
-collision_mask = 4
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/PlayerFollow/PlayerBody/TransitionDetectorArea" unique_id=1546625425]
-shape = SubResource("BoxShape3D_a202f")
-debug_color = Color(0.03529412, 0.7019608, 0, 1)
-
-[node name="TransitionArea" type="Area3D" parent="Track1/Path1" unique_id=1696100916]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.4515593, 0)
-collision_layer = 4
-collision_mask = 0
-metadata/path = NodePath("../../../Track2/Path2")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/TransitionArea" unique_id=1350844801]
-shape = SubResource("BoxShape3D_noarx")
-debug_color = Color(1, 0.90000004, 0, 1)
 
 [node name="Track2" type="StaticBody3D" parent="." unique_id=809419108]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 1, 0)
@@ -149,19 +293,6 @@ shape = SubResource("BoxShape3D_a0tk4")
 unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.3113416e-07, -1, -3)
 curve = SubResource("Curve3D_i5arm")
-
-[node name="TransitionArea" type="Area3D" parent="Track2/Path2" unique_id=1051665553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.3867878, 0)
-collision_layer = 4
-collision_mask = 0
-metadata/path = NodePath("../../../Track1/Path1")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track2/Path2/TransitionArea" unique_id=1995298947]
-shape = SubResource("BoxShape3D_r3fl7")
-debug_color = Color(1, 0.90000004, 0, 1)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 3, 4)
 
 [node name="Obstacle" type="StaticBody3D" parent="." unique_id=540279395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54717433, 0)

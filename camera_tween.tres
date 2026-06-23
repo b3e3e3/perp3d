@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PhantomCameraTween" format=3 uid="uid://cdiir6vtvwhpd"]
+
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="1_qbvca"]
+
+[resource]
+script = ExtResource("1_qbvca")
+transition = 2
+ease = 1
