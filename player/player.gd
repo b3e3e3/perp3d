@@ -34,8 +34,13 @@ func _physics_process(delta: float) -> void:
 
 func _on_path_switched(new_path: Path3D):
 	var new_progress := new_path.curve.get_closest_offset(global_position)
+	# var pos := body.global_position
 	reparent(new_path)
 	body.position = Vector3.ZERO
+	# TODO: FORCE MOVE
+	# (func():
+	# 	body.global_position.y = pos.y
+	# ).call_deferred()
 	progress = new_progress
 
 func process_jump(_delta: float) -> void:
