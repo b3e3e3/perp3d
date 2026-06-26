@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://t8mfibmmtpgw"]
 
-[ext_resource type="Script" uid="uid://df7gm6416fh8m" path="res://player.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://brf8o0vddlluv" path="res://level/level.gd" id="1_i5arm"]
 [ext_resource type="Resource" uid="uid://cdiir6vtvwhpd" path="res://camera_tween.tres" id="2_jka67"]
 [ext_resource type="ArrayMesh" uid="uid://bnj7irgnmsojc" path="res://arrow.blend" id="2_noarx"]
+[ext_resource type="Script" uid="uid://bhjjckuhi1exi" path="res://level/camera_manager.gd" id="2_wc5p8"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_jka67"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_i5arm"]
-[ext_resource type="Script" uid="uid://v8xbm0vvkg0l" path="res://player_physics.gd" id="6_i5arm"]
+[ext_resource type="Script" uid="uid://biightl6ff6li" path="res://player/transition_arrows.gd" id="6_jsk3o"]
+[ext_resource type="PackedScene" uid="uid://wxlqyb3m148c" path="res://player/player.tscn" id="6_wc5p8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,35 +38,6 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="Resource" id="Resource_57dtn"]
-script = ExtResource("6_i5arm")
-speed = 6.0
-accel = 10.0
-decel = -1.0
-metadata/_custom_type_script = "uid://v8xbm0vvkg0l"
-
-[sub_resource type="Resource" id="Resource_5nruv"]
-script = ExtResource("6_i5arm")
-speed = 6.0
-accel = 10.0
-decel = 0.5
-metadata/_custom_type_script = "uid://v8xbm0vvkg0l"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
-albedo_color = Color(1, 0.18039216, 0.5019608, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
-size = Vector3(0.5, 0.5, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jka67"]
-size = Vector3(0.5, 0.5, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uh2c0"]
-size = Vector3(0.4, 0.4, 0.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
-size = Vector3(0.6, 0.6, 0.6)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
 size = Vector3(1.4648438, 1.7003937, 1)
 
@@ -87,7 +60,12 @@ point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_wc5p8"]
 
-[node name="Node3D" type="Node3D" unique_id=418859380]
+[node name="Level" type="Node3D" unique_id=418859380 node_paths=PackedStringArray("player")]
+script = ExtResource("1_i5arm")
+player = NodePath("Track1/Path1/Player")
+
+[node name="CameraManager" type="Node" parent="." unique_id=1046846226]
+script = ExtResource("2_wc5p8")
 
 [node name="CameraTarget" type="StaticBody3D" parent="." unique_id=1724736746]
 unique_name_in_owner = true
@@ -164,6 +142,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="Arrows" type="Node3D" parent="." unique_id=1709535048]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+script = ExtResource("6_jsk3o")
 
 [node name="ArrowVer" type="Node3D" parent="Arrows" unique_id=409979694]
 unique_name_in_owner = true
@@ -207,53 +186,18 @@ mesh = ExtResource("2_noarx")
 unique_name_in_owner = true
 curve = SubResource("Curve3D_r3fl7")
 
-[node name="Player" type="PathFollow3D" parent="Track1/Path1" unique_id=1149601846 node_paths=PackedStringArray("body")]
+[node name="Player" parent="Track1/Path1" unique_id=2065814620 instance=ExtResource("6_wc5p8")]
 unique_name_in_owner = true
 transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, -5, 0, 0)
-loop = false
-script = ExtResource("1_a202f")
-body = NodePath("PlayerBody")
-ground_physics = SubResource("Resource_57dtn")
-air_physics = SubResource("Resource_5nruv")
-collision_mask = 1
 
-[node name="PlayerBody" type="CharacterBody3D" parent="Track1/Path1/Player" unique_id=723129327]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
-collision_layer = 2
-
-[node name="DebugPlayerMesh" type="MeshInstance3D" parent="Track1/Path1/Player/PlayerBody" unique_id=509864656]
-unique_name_in_owner = true
-transform = Transform3D(-4.3711374e-08, 0.009404289, -0.9999549, 0, 0.9999549, 0.009404289, 0.9999997, 4.110745e-10, -4.3709417e-08, 0, 0.4, 0)
-material_override = SubResource("StandardMaterial3D_a202f")
-mesh = SubResource("BoxMesh_jka67")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/Player/PlayerBody" unique_id=820508748]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-shape = SubResource("BoxShape3D_jka67")
-
-[node name="CollisionCast" type="ShapeCast3D" parent="Track1/Path1/Player/PlayerBody" unique_id=874694705]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-shape = SubResource("BoxShape3D_uh2c0")
-target_position = Vector3(0.3, 0, 0)
-max_results = 2
-
-[node name="TransitionDetectorArea" type="Area3D" parent="Track1/Path1/Player/PlayerBody" unique_id=1989003529]
-unique_name_in_owner = true
-transform = Transform3D(1.000001, 0, 3.5527137e-15, 0, 1.000001, 0, 0, 0, 1.0000004, 0, 0.4, 0)
-collision_layer = 2
-collision_mask = 4
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" unique_id=1546625425]
-shape = SubResource("BoxShape3D_a202f")
-debug_color = Color(0.03529412, 0.7019608, 0, 1)
-
-[node name="ArrowsTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" unique_id=1134999798]
+[node name="TODOArrowsTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" parent_id_path=PackedInt32Array(2065814620, 426510690) index="4" unique_id=267432670]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 remote_path = NodePath("../../../../../Arrows")
 update_rotation = false
 update_scale = false
 
-[node name="CamTargetTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" unique_id=2041233425]
+[node name="TODOCamTargetTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" parent_id_path=PackedInt32Array(2065814620, 426510690) index="5" unique_id=243551363]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 remote_path = NodePath("../../../../../CameraTarget")
 update_rotation = false
 update_scale = false
@@ -311,3 +255,8 @@ shape = SubResource("BoxShape3D_i5arm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2" unique_id=1749221391]
 mesh = SubResource("BoxMesh_wc5p8")
+
+[connection signal="areas_changed" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="Arrows" method="_on_player_areas_changed" flags=18]
+[connection signal="path_switched" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="CameraManager" method="_on_player_path_switched"]
+
+[editable path="Track1/Path1/Player"]
