@@ -7,7 +7,6 @@ extends PathFollow3D
 @export var ground_physics: PlayerPhysics
 @export var air_physics: PlayerPhysics
 
-
 @export_category("Collision")
 @export_flags_3d_physics var collision_mask: int
 
@@ -16,8 +15,6 @@ extends PathFollow3D
 @onready var current_path: Path3D = %Path1 # DEBUG
 @onready var current_physics: PlayerPhysics = ground_physics
 
-
-# @onready var _offset: Vector3 = body.global_position - global_position
 
 var collision_margin: float = 0.15
 var velocity: Vector3
