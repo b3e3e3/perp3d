@@ -1,6 +1,6 @@
 extends Node
 
-@onready var current_camera: PhantomCamera3D = %HorizontalCam
+@onready var current_camera: FunnyCamTarget = %HorizontalCam
 
 
 func _ready() -> void:

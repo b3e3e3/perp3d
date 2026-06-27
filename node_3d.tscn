@@ -1,17 +1,12 @@
 [gd_scene format=3 uid="uid://t8mfibmmtpgw"]
 
 [ext_resource type="Script" uid="uid://brf8o0vddlluv" path="res://level/level.gd" id="1_i5arm"]
-[ext_resource type="Resource" uid="uid://cdiir6vtvwhpd" path="res://camera_tween.tres" id="2_jka67"]
 [ext_resource type="ArrayMesh" uid="uid://bnj7irgnmsojc" path="res://arrow.blend" id="2_noarx"]
 [ext_resource type="Script" uid="uid://bhjjckuhi1exi" path="res://level/camera_manager.gd" id="2_wc5p8"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_jka67"]
-[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_i5arm"]
+[ext_resource type="Script" uid="uid://bosyjbv863fl1" path="res://addons/funnycam/funnycam_target.gd" id="4_jsk3o"]
+[ext_resource type="Script" uid="uid://daj15dwfdj0wd" path="res://addons/funnycam/funnycam_host.gd" id="4_wc5p8"]
 [ext_resource type="Script" uid="uid://biightl6ff6li" path="res://player/transition_arrows.gd" id="6_jsk3o"]
 [ext_resource type="PackedScene" uid="uid://wxlqyb3m148c" path="res://player/player.tscn" id="6_wc5p8"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_oe0jl"]
-radius = 0.27929688
-height = 0.55859375
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -71,12 +66,9 @@ player = NodePath("Track1/Path1/Player")
 [node name="CameraManager" type="Node" parent="." unique_id=1046846226]
 script = ExtResource("2_wc5p8")
 
-[node name="CameraTarget" type="StaticBody3D" parent="." unique_id=1724736746]
+[node name="CameraTarget" type="Node3D" parent="." unique_id=1560050400]
 unique_name_in_owner = true
 transform = Transform3D(0.9999941, 0, -1.0658141e-14, 0, 0.99999815, 0, -1.0658141e-14, 0, 0.99999434, -5, 0, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraTarget" unique_id=172739237]
-mesh = SubResource("CapsuleMesh_oe0jl")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1440157015]
 environment = SubResource("Environment_a0tk4")
@@ -87,70 +79,37 @@ shadow_enabled = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1966823401]
 physics_interpolation_mode = 1
-transform = Transform3D(-0.55136, -0.23052824, 0.80178505, -3.7252903e-08, 0.9610645, 0.2763241, -0.8342677, 0.15235399, -0.52989256, 5.4294796, 3.9344223, -6.881426)
-top_level = true
+transform = Transform3D(-0.5513599, -0.23052822, 0.8017849, -3.7252896e-08, 0.9610645, 0.27632406, -0.83426744, 0.152354, -0.52989244, 5.4294796, 3.9344223, -6.881426)
 fov = 37.849285
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1449214481]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("3_jka67")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
+[node name="FunnyCamHost" type="Node" parent="Camera3D" unique_id=843849099]
+script = ExtResource("4_wc5p8")
 
-[node name="HorizontalCam" type="Node3D" parent="." unique_id=1990931278 node_paths=PackedStringArray("follow_target", "look_at_target")]
+[node name="HorizontalCam" type="Node3D" parent="." unique_id=1528532033 node_paths=PackedStringArray("follow_target", "look_at_target") groups=["FunnyCam"]]
 unique_name_in_owner = true
 transform = Transform3D(0.99995047, 7.852146e-08, -2.826816e-07, -3.5525377e-15, 0.96340215, 0.26761615, 2.9340092e-07, -0.26761186, 0.9634176, -5.000002, 1.805697, 6.5005054)
 top_level = true
-script = ExtResource("4_i5arm")
-priority = 10
-follow_mode = 5
+script = ExtResource("4_jsk3o")
 follow_target = NodePath("../CameraTarget")
-look_at_mode = 2
+follow_offset = Vector3(1.625, 1.07, 3.52)
+follow_distance = 3.0
 look_at_target = NodePath("../CameraTarget")
-tween_resource = ExtResource("2_jka67")
-follow_offset = Vector3(0, 0.2, 0.72)
-follow_damping = true
-follow_distance = 6.0
-dead_zone_width = 0.113
-dead_zone_height = 0.132
-spring_length = 6.0
-look_at_damping_value = 0.1
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+look_at_offset = null
 
-[node name="VerticalCam" type="Node3D" parent="." unique_id=311720074 node_paths=PackedStringArray("follow_target", "look_at_target")]
+[node name="VerticalCam" type="Node3D" parent="." unique_id=892817732 node_paths=PackedStringArray("follow_target", "look_at_target") groups=["FunnyCam"]]
 unique_name_in_owner = true
 transform = Transform3D(-0.5513499, -0.23052134, 0.8017654, -3.7252217e-08, 0.9610358, 0.27631733, -0.8342523, 0.15234943, -0.52987957, 5.4294796, 3.9344223, -6.881426)
 top_level = true
-script = ExtResource("4_i5arm")
-priority_override = true
-follow_mode = 5
+script = ExtResource("4_jsk3o")
 follow_target = NodePath("../CameraTarget")
-look_at_mode = 2
+follow_offset = Vector3(3.52, 0.695, -1.015)
+follow_distance = 3.0
 look_at_target = NodePath("../CameraTarget")
-tween_resource = ExtResource("2_jka67")
-follow_offset = Vector3(2.945, 1.355, -1.935)
-follow_damping = true
-follow_distance = 9.335
-dead_zone_width = 0.113
-dead_zone_height = 0.132
-vertical_rotation_offset = 0.3490658503988659
-horizontal_rotation_offset = -1.5707963267948966
-spring_length = 9.335
-collision_mask = 0
-look_at_offset = Vector3(0, 0.34, 0)
-look_at_damping = true
-look_at_damping_value = 0.1
-align_transform_with_view = Callable()
-align_position_with_view = Callable()
-align_rotation_with_view = Callable()
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+look_at_offset = null
 
 [node name="Arrows" type="Node3D" parent="." unique_id=1709535048]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.855, 0.345, 0)
 script = ExtResource("6_jsk3o")
 
 [node name="Label" type="Label3D" parent="Arrows" unique_id=730109939]
