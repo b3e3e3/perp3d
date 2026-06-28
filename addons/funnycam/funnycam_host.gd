@@ -36,12 +36,9 @@ func camera_look_at_target(delta: float):
 func camera_follow_target(delta: float):
 	var dir := camera.global_position.direction_to(current_target.follow_target.global_position)
 	var target_position: Vector3 = (current_target.follow_target.global_position + current_target.follow_offset ) - (dir * current_target.follow_distance)
-	# camera.global_position = current_target.global_position
-	# var target_position := current_target.follow_target.global_position + (current_target.follow_offset).normalized() * current_target.follow_distance
 	camera.global_position = camera.global_position.lerp(target_position, delta * 5)
 
 func priority_changed(target: FunnyCamTarget):
-	print("Priority has changed!")
 	var cameras := get_tree().get_nodes_in_group(&"FunnyCam")
 	
 	cameras.erase(self)
@@ -55,9 +52,4 @@ func priority_changed(target: FunnyCamTarget):
 	print("Highest priority: %s (%s)" % [cameras[0].priority, cameras[0].name])
 
 	current_target = cameras[0]
-
-	# var tween := get_tree().create_tween()
-	# tween.set_ease(Tween.EaseType.EASE_IN_OUT)
-	# tween.set_trans(Tween.TransitionType.TRANS_SINE)
-	# tween.tween_property(camera, ^"global_position", current_target.global_position, 0.7)
 		
