@@ -25,10 +25,6 @@ glow_enabled = true
 transparency = 1
 no_depth_test = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0tk4"]
-transparency = 1
-no_depth_test = true
-
 [sub_resource type="Curve3D" id="Curve3D_r3fl7"]
 bake_interval = 0.05
 _data = {
@@ -82,7 +78,7 @@ physics_interpolation_mode = 1
 transform = Transform3D(-0.5513599, -0.23052822, 0.8017849, -3.7252896e-08, 0.9610645, 0.27632406, -0.83426744, 0.152354, -0.52989244, 5.4294796, 3.9344223, -6.881426)
 fov = 37.849285
 
-[node name="FunnyCamHost" type="Node" parent="Camera3D" unique_id=843849099]
+[node name="FunnyCamHost" type="Node" parent="Camera3D" unique_id=843849099 groups=["FunnyCam"]]
 script = ExtResource("4_wc5p8")
 
 [node name="HorizontalCam" type="Node3D" parent="." unique_id=1528532033 node_paths=PackedStringArray("follow_target", "look_at_target") groups=["FunnyCam"]]
@@ -94,7 +90,6 @@ follow_target = NodePath("../CameraTarget")
 follow_offset = Vector3(1.625, 1.07, 3.52)
 follow_distance = 3.0
 look_at_target = NodePath("../CameraTarget")
-look_at_offset = null
 
 [node name="VerticalCam" type="Node3D" parent="." unique_id=892817732 node_paths=PackedStringArray("follow_target", "look_at_target") groups=["FunnyCam"]]
 unique_name_in_owner = true
@@ -105,15 +100,15 @@ follow_target = NodePath("../CameraTarget")
 follow_offset = Vector3(3.52, 0.695, -1.015)
 follow_distance = 3.0
 look_at_target = NodePath("../CameraTarget")
-look_at_offset = null
 
 [node name="Arrows" type="Node3D" parent="." unique_id=1709535048]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.855, 0.345, 0)
+transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, -5, 0, 0)
 script = ExtResource("6_jsk3o")
 
 [node name="Label" type="Label3D" parent="Arrows" unique_id=730109939]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.067, 1.576, 0.311)
+visible = false
 pixel_size = 0.003
 billboard = 1
 no_depth_test = true
@@ -122,48 +117,10 @@ modulate = Color(0.7014189, 0.37003586, 0.8267209, 1)
 text = "Press E"
 
 [node name="MeshContainer" type="Node3D" parent="Arrows" unique_id=1750076960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0811745, 0.48741752)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.081, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Arrows/MeshContainer" unique_id=888775885]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.080792665, 0)
-material_override = SubResource("StandardMaterial3D_noarx")
-cast_shadow = 0
-mesh = ExtResource("2_noarx")
-
-[node name="ArrowVer" type="Node3D" parent="Arrows" unique_id=409979694]
-unique_name_in_owner = true
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.4092089, 0)
-visible = false
-
-[node name="Label" type="Label3D" parent="Arrows/ArrowVer" unique_id=390900296]
-transform = Transform3D(0.49999997, 2.980233e-08, 3.2292427e-09, -2.9802322e-08, 0.5, -1.0430813e-07, -3.2292409e-09, 1.2712553e-07, 0.5, 0.5148308, 0.402547, -0.06745672)
-billboard = 1
-no_depth_test = true
-fixed_size = true
-modulate = Color(0.7014189, 0.37003586, 0.8267209, 1)
-text = "Press E"
-
-[node name="Mesh" type="MeshInstance3D" parent="Arrows/ArrowVer" unique_id=1076090509]
-transform = Transform3D(0.06556484, -0.00637432, 0.49564168, -0.46878445, 0.1616589, 0.06409112, -0.16106659, -0.47310215, 0.015221992, 0.44000003, 0.078223586, 0.08793926)
-material_override = SubResource("StandardMaterial3D_a0tk4")
-cast_shadow = 0
-mesh = ExtResource("2_noarx")
-
-[node name="ArrowHor" type="Node3D" parent="Arrows" unique_id=1950669878]
-unique_name_in_owner = true
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.95920885, 0)
-visible = false
-
-[node name="Label" type="Label3D" parent="Arrows/ArrowHor" unique_id=1532867983]
-transform = Transform3D(0.5, -2.1162107e-16, -1.0577807e-08, 3.9165245e-22, 0.5, -1.0003051e-08, 1.0577807e-08, 1.0003051e-08, 0.5, 0.31109586, 0.402547, -0.06745672)
-billboard = 1
-no_depth_test = true
-fixed_size = true
-modulate = Color(0.7014189, 0.37003586, 0.8267209, 1)
-text = "Press E"
-
-[node name="Mesh" type="MeshInstance3D" parent="Arrows/ArrowHor" unique_id=686524775]
-transform = Transform3D(0.43172932, 0.25220984, -1.1195048e-08, -0.25220984, 0.43172932, 7.722889e-09, 1.3562039e-08, -1.0213892e-09, 0.5, -5.684342e-14, 0, 0.44000006)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.011350632, -0.080792665, 0.43345976)
 material_override = SubResource("StandardMaterial3D_noarx")
 cast_shadow = 0
 mesh = ExtResource("2_noarx")
@@ -184,7 +141,6 @@ transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.999994
 [node name="TODOArrowsTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" parent_id_path=PackedInt32Array(2065814620, 426510690) index="4" unique_id=267432670]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 remote_path = NodePath("../../../../../Arrows")
-update_rotation = false
 update_scale = false
 
 [node name="TODOCamTargetTransform" type="RemoteTransform3D" parent="Track1/Path1/Player/PlayerBody" parent_id_path=PackedInt32Array(2065814620, 426510690) index="5" unique_id=243551363]
@@ -249,5 +205,6 @@ mesh = SubResource("BoxMesh_wc5p8")
 
 [connection signal="areas_changed" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="Arrows" method="_on_player_areas_changed" flags=18]
 [connection signal="path_switched" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="CameraManager" method="_on_player_path_switched"]
+[connection signal="path_switched" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="Arrows" method="_on_player_path_switched" flags=18]
 
 [editable path="Track1/Path1/Player"]

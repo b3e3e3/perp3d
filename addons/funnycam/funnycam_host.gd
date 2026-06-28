@@ -1,3 +1,6 @@
+# TODO:
+# - respect camera position instead of using offset
+
 @tool
 extends Node
 class_name FunnyCamHost
@@ -9,6 +12,7 @@ var current_target: FunnyCamTarget = null
 
 func _enter_tree() -> void:
 	add_to_group(&"FunnyCam", true)
+	assert(get_parent() is Camera3D, "%s is not a child of Camera3D" % [name])
 
 func _exit_tree() -> void:
 	remove_from_group(&"FunnyCam")
@@ -49,7 +53,7 @@ func priority_changed(target: FunnyCamTarget):
 		
 		return a.priority > b.priority
 	)
-	print("Highest priority: %s (%s)" % [cameras[0].priority, cameras[0].name])
+	# print("Highest priority: %s (%s)" % [cameras[0].priority, cameras[0].name])
 
 	current_target = cameras[0]
 		
