@@ -18,6 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
+EventQueue="*uid://dgmsq7bslnurr"
+
+[dotnet]
+
+project/assembly_name="perp3d"
 
 [editor_plugins]
 

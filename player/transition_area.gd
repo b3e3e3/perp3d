@@ -52,7 +52,6 @@ func _unhandled_input(event: InputEvent) -> void:
 						&"left": &"move_up",
 					}
 
-			print(current_axis)
 			# if event.is_action_pressed(key) and path != current_path:
 			# 	switch_paths(path)
 			# 	break

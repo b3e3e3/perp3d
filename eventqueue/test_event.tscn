@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bs6176x3kfchn"]
+
+[ext_resource type="Script" uid="uid://cm7qe22yc000o" path="res://eventqueue/event_rover.gd" id="1_84ke4"]
+
+[node name="TestEvent" type="Node" unique_id=1700508219]
+script = ExtResource("1_84ke4")
+
+[node name="Timer" type="Timer" parent="." unique_id=2127365783]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="Label3D" type="Label" parent="." unique_id=1214245673]
+theme_override_font_sizes/font_size = 128
+text = "Kill John Lennon"
+
+[connection signal="timeout" from="Timer" to="." method="finish_event"]
