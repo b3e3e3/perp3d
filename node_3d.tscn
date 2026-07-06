@@ -55,6 +55,12 @@ point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_wc5p8"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oe0jl"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_oe0jl"]
+size = Vector2(32, 32)
+
 [node name="Level" type="Node3D" unique_id=418859380 node_paths=PackedStringArray("player")]
 script = ExtResource("1_i5arm")
 player = NodePath("Track1/Path1/Player")
@@ -202,6 +208,18 @@ shape = SubResource("BoxShape3D_i5arm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2" unique_id=1749221391]
 mesh = SubResource("BoxMesh_wc5p8")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1248621965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4205174, 0.3522256, 0)
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=29715097]
+shape = SubResource("BoxShape3D_oe0jl")
+debug_color = Color(0, 0.5950001, 0.7, 1)
+
+[node name="Sprite3D" type="Sprite3D" parent="RigidBody3D" unique_id=2142283700]
+billboard = 1
+texture = SubResource("PlaceholderTexture2D_oe0jl")
 
 [connection signal="areas_changed" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="Arrows" method="_on_player_areas_changed" flags=18]
 [connection signal="path_switched" from="Track1/Path1/Player/PlayerBody/TransitionDetectorArea" to="CameraManager" method="_on_player_path_switched"]

@@ -14,7 +14,6 @@ class_name Player
 @onready var cast: ShapeCast3D = %CollisionCast
 @onready var current_physics: PlayerPhysics = ground_physics
 
-
 var collision_margin: float = 0.15
 var velocity: Vector3
 

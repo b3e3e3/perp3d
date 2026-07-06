@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://df7gm6416fh8m" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Script" uid="uid://v8xbm0vvkg0l" path="res://player/player_physics.gd" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dgqjt4uf6xits" path="res://player/transition_area.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://cr0o8hm3dl2ff" path="res://player/glomp_area.gd" id="4_yw30f"]
 
 [sub_resource type="Resource" id="Resource_57dtn"]
 script = ExtResource("2_g1dw6")
@@ -18,6 +19,12 @@ accel = 10.0
 decel = 0.5
 metadata/_custom_type_script = "uid://v8xbm0vvkg0l"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
+albedo_color = Color(1, 0.18039216, 0.5019608, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
+size = Vector3(0.5, 0.5, 0.5)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_jka67"]
 size = Vector3(0.5, 0.5, 0.5)
 
@@ -27,11 +34,8 @@ size = Vector3(0.4, 0.4, 0.4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
 size = Vector3(0.6, 0.6, 0.6)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a202f"]
-albedo_color = Color(1, 0.18039216, 0.5019608, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jka67"]
-size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_oe0jl"]
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="Player" type="PathFollow3D" unique_id=2065814620 node_paths=PackedStringArray("body")]
 transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, 0, 0, 0)
@@ -45,6 +49,12 @@ collision_mask = 1
 [node name="PlayerBody" type="CharacterBody3D" parent="." unique_id=426510690]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 collision_layer = 2
+
+[node name="DebugPlayerMesh" type="MeshInstance3D" parent="PlayerBody" unique_id=1100373749]
+unique_name_in_owner = true
+transform = Transform3D(-4.3711378e-08, 0.00940429, -0.99995506, 0, 0.99995506, 0.00940429, 0.9999999, 4.1107456e-10, -4.370942e-08, 0, 0.40000007, 0)
+material_override = SubResource("StandardMaterial3D_a202f")
+mesh = SubResource("BoxMesh_jka67")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody" unique_id=808350533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
@@ -68,10 +78,14 @@ script = ExtResource("3_g1dw6")
 shape = SubResource("BoxShape3D_a202f")
 debug_color = Color(0.03529412, 0.7019608, 0, 1)
 
-[node name="DebugPlayerMesh" type="MeshInstance3D" parent="PlayerBody" unique_id=1100373749]
-unique_name_in_owner = true
-transform = Transform3D(-4.3711378e-08, 0.00940429, -0.999955, 0, 0.999955, 0.00940429, 0.9999998, 4.1107454e-10, -4.370942e-08, 0, 0.40000004, 0)
-material_override = SubResource("StandardMaterial3D_a202f")
-mesh = SubResource("BoxMesh_jka67")
+[node name="GlompArea" type="Area3D" parent="." unique_id=2074142753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11868301, 0)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("4_yw30f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GlompArea" unique_id=2114764709]
+shape = SubResource("BoxShape3D_oe0jl")
 
 [connection signal="path_switched" from="PlayerBody/TransitionDetectorArea" to="." method="_on_path_switched"]
