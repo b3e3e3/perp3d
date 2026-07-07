@@ -10,7 +10,7 @@ var state := EventQueue.State.PROCESSING
 func _enter_tree() -> void:
     EventQueue.events.append(self)
     event_finished.connect(_on_event_finished)
-    print("Event %s started" % [name])
+    LimboConsole.print_line("Event %s started" % [name])
 
 func _exit_tree() -> void:
     EventQueue.events.erase(self)
@@ -18,7 +18,7 @@ func _exit_tree() -> void:
 
 func finish_event() -> void:
     state = EventQueue.State.IDLE
-    print("Event %s finished" % [name])
+    LimboConsole.print_line("Event %s finished" % [name])
     event_finished.emit()
 
 func _on_event_finished() -> void:
