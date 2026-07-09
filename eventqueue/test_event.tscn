@@ -11,7 +11,7 @@ one_shot = true
 autostart = true
 
 [node name="Label3D" type="Label" parent="." unique_id=1214245673]
-theme_override_font_sizes/font_size = 128
+theme_override_font_sizes/font_size = 48
 text = "Kill John Lennon"
 
 [connection signal="timeout" from="Timer" to="." method="finish_event"]

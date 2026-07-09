@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cnw4vwi8ebf2"]
+
+[ext_resource type="Script" uid="uid://bnykrb1qh6n4n" path="res://items/item_resource.gd" id="1_3xur6"]
+
+[resource]
+script = ExtResource("1_3xur6")
+name = "Cool Item"
+flavor = "it's cool"
+metadata/_custom_type_script = "uid://bnykrb1qh6n4n"

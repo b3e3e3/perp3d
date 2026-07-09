@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://yftnwwc5fypr"]
+
+[ext_resource type="Script" uid="uid://cnknc2aikprh5" path="res://dialog/toast.gd" id="1_tthiq"]
+[ext_resource type="Texture2D" uid="uid://bq7qua6bxo1y" path="res://UI/panels/Border All 2.png" id="1_vmah5"]
+[ext_resource type="FontFile" uid="uid://do7e3tmus3ykj" path="res://UI/diest64.ttf" id="2_tthiq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tthiq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yxvbc"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_84ke4"]
+blend_mode = 3
+
+[node name="ToastContainer" type="CenterContainer" unique_id=727162405]
+anchors_preset = -1
+anchor_top = 0.7654321
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_tthiq")
+metadata/_edit_use_anchors_ = true
+
+[node name="Toast" type="PanelContainer" parent="." unique_id=1162828303]
+custom_minimum_size = Vector2(384, 48)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tthiq")
+metadata/_edit_group_ = true
+
+[node name="BorderRect" type="NinePatchRect" parent="Toast" unique_id=2086334999]
+z_index = 1
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_yxvbc")
+layout_mode = 2
+texture = ExtResource("1_vmah5")
+draw_center = false
+region_rect = Rect2(128, 193, 63, 62)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterRect" type="NinePatchRect" parent="Toast/BorderRect" unique_id=610850126]
+z_index = -1
+material = SubResource("CanvasItemMaterial_84ke4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 5.0
+offset_right = -4.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vmah5")
+region_rect = Rect2(128, 193, 63, 62)
+patch_margin_left = 7
+patch_margin_top = 7
+patch_margin_right = 7
+patch_margin_bottom = 7
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Toast/BorderRect" unique_id=1388928739]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 9
+
+[node name="Label" type="Label" parent="Toast/BorderRect/MarginContainer" unique_id=909004737]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tthiq")
+theme_override_font_sizes/font_size = 24
+text = "NO LABEL :("
+horizontal_alignment = 1
