@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://v8xbm0vvkg0l" path="res://player/player_physics.gd" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dgqjt4uf6xits" path="res://player/transition_area.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://cr0o8hm3dl2ff" path="res://player/glomp_area.gd" id="4_yw30f"]
-[ext_resource type="Script" uid="uid://dufb3yy1op0fu" path="res://eventqueue/event_queue_observer.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://dufb3yy1op0fu" path="res://events/event_queue_observer.gd" id="5_qjkh3"]
 
 [sub_resource type="Resource" id="Resource_57dtn"]
 script = ExtResource("2_g1dw6")

@@ -11,6 +11,12 @@ var events: Array[EventRover]
 func _process(delta: float) -> void:
 	process_events(delta)
 
+func add_event(event: EventRover) -> void:
+	events.append(event)
+
+func remove_event(event: EventRover) -> void:
+	events.erase(event)
+
 func process_events(_delta: float) -> void:
 	if not has_events(): return
 

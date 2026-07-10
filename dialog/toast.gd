@@ -1,21 +1,21 @@
 extends Control
 class_name ToastDialog
 
+@export var dialog: ToastResource
 
-var _message := "Shit acquired!"
-@export var message: String:
-    get:
-        return _message
-    set(val):
-        _message = val
-        update_message()
-
+func with_resource(resource: ToastResource) -> ToastDialog:
+	dialog = resource
+	return self
 
 func _ready() -> void:
-    update_message()
+	update_message(dialog.message)
+	dialog.message_changed.connect(_on_dialog_message_changed)
 
-func set_message(new_message: String) -> void:
-    message = new_message
+	await get_tree().create_timer(dialog.lifetime).timeout
+	Dialog.remove(self)
 
-func update_message() -> void:
-    %Label.text = message
+func _on_dialog_message_changed(message: String) -> void:
+	update_message(message)
+
+func update_message(message: String) -> void:
+	%Label.text = message

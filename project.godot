@@ -22,6 +22,7 @@ EventQueue="*uid://dgmsq7bslnurr"
 Inventory="*uid://p7208pmoqoob"
 LimboConsole="*uid://dyxornv8vwibg"
 Dialog="*uid://b4o6ckby08pjd"
+Events="*uid://dtvhcgtqpwcx"
 
 [dotnet]
 

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvp8xm8753dm7"]
+
+[ext_resource type="Script" uid="uid://cm7qe22yc000o" path="res://events/event_rover.gd" id="1_2wqqs"]
+[ext_resource type="Script" uid="uid://dgr4irwkhdva2" path="res://items/item_giver.gd" id="2_lpuof"]
+
+[node name="ItemAcquireEvent" type="Node" unique_id=1744494473]
+script = ExtResource("1_2wqqs")
+
+[node name="Timer" type="Timer" parent="." unique_id=770991933]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="ItemGiver" type="Node" parent="." unique_id=135145799]
+script = ExtResource("2_lpuof")
+metadata/_custom_type_script = "uid://dgr4irwkhdva2"
+
+[connection signal="event_started" from="." to="ItemGiver" method="give_item"]
+[connection signal="timeout" from="Timer" to="." method="finish_event"]
