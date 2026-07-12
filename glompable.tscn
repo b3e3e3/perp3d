@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://cyktt2sfjs028"]
 
+[ext_resource type="Script" uid="uid://c3d7v0gmx3hw2" path="res://glomp/glompable.gd" id="1_b57ix"]
+
 [node name="Glompable" type="Node3D" unique_id=120753040]
+script = ExtResource("1_b57ix")
+glomp_point_position = Vector3(0, 0.5, 0)

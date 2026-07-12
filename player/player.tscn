@@ -79,14 +79,14 @@ script = ExtResource("3_g1dw6")
 shape = SubResource("BoxShape3D_a202f")
 debug_color = Color(0.03529412, 0.7019608, 0, 1)
 
-[node name="GlompArea" type="Area3D" parent="." unique_id=2074142753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11868301, 0)
+[node name="GlompArea" type="Area3D" parent="PlayerBody" unique_id=2074142753]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.11868302, 0)
 collision_layer = 0
 collision_mask = 8
 monitorable = false
 script = ExtResource("4_yw30f")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GlompArea" unique_id=2114764709]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBody/GlompArea" unique_id=2114764709]
 shape = SubResource("BoxShape3D_oe0jl")
 debug_color = Color(1, 0.8666667, 0, 1)
 
@@ -94,4 +94,6 @@ debug_color = Color(1, 0.8666667, 0, 1)
 script = ExtResource("5_qjkh3")
 metadata/_custom_type_script = "uid://dufb3yy1op0fu"
 
+[connection signal="jumped" from="." to="PlayerBody/GlompArea" method="_on_player_jumped"]
 [connection signal="path_switched" from="PlayerBody/TransitionDetectorArea" to="." method="_on_path_switched"]
+[connection signal="area_entered" from="PlayerBody/GlompArea" to="PlayerBody/GlompArea" method="_on_area_entered"]

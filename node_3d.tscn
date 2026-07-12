@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://daj15dwfdj0wd" path="res://addons/funnycam/funnycam_host.gd" id="4_wc5p8"]
 [ext_resource type="Script" uid="uid://biightl6ff6li" path="res://player/transition_arrows.gd" id="6_jsk3o"]
 [ext_resource type="PackedScene" uid="uid://wxlqyb3m148c" path="res://player/player.tscn" id="6_wc5p8"]
+[ext_resource type="Script" uid="uid://c3d7v0gmx3hw2" path="res://glomp/glompable.gd" id="8_4arys"]
 [ext_resource type="Shader" uid="uid://6e7hifh0wpsn" path="res://color_depth.gdshader" id="8_jsk3o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
@@ -214,15 +215,18 @@ shape = SubResource("BoxShape3D_i5arm")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle2" unique_id=1749221391]
 mesh = SubResource("BoxMesh_wc5p8")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1248621965]
+[node name="ItemArea" type="Area3D" parent="." unique_id=937924546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4205174, 0.3522256, 0)
 collision_layer = 8
+collision_mask = 0
+script = ExtResource("8_4arys")
+metadata/_custom_type_script = "uid://c3d7v0gmx3hw2"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=29715097]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ItemArea" unique_id=29715097]
 shape = SubResource("BoxShape3D_oe0jl")
 debug_color = Color(0, 0.5950001, 0.7, 1)
 
-[node name="Sprite3D" type="Sprite3D" parent="RigidBody3D" unique_id=2142283700]
+[node name="Sprite3D" type="Sprite3D" parent="ItemArea" unique_id=2142283700]
 billboard = 1
 texture = SubResource("PlaceholderTexture2D_oe0jl")
 

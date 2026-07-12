@@ -1,6 +1,13 @@
 extends PathFollow3D
 class_name Player
 
+signal jumped
+
+enum State {
+	NORMAL,
+	GLOMP,
+}
+
 @export var body: CharacterBody3D
 
 @export_category("Physics")
@@ -17,6 +24,8 @@ class_name Player
 var collision_margin: float = 0.15
 var velocity: Vector3
 
+var state := State.NORMAL
+
 
 func _ready() -> void:
 	cast.collision_mask = collision_mask
@@ -27,9 +36,18 @@ func _physics_process(delta: float) -> void:
 	else:
 		current_physics = air_physics
 
-	process_gravity(delta)
-	process_jump(delta)
-	process_movement(delta)
+	match state:
+		State.NORMAL:
+			process_gravity(delta)
+			if body.is_on_floor():
+				process_jump(delta)
+			process_movement(delta)
+		State.GLOMP:
+			process_jump(delta)
+			if not velocity.is_zero_approx():
+				state = State.NORMAL
+	
+	body.move_and_slide()
 
 func _on_path_switched(new_path: Path3D):
 	var new_progress := new_path.curve.get_closest_offset(global_position)
@@ -50,11 +68,10 @@ func process_movement(delta: float)	-> void:
 	var input := Input.get_axis(&"move_left", &"move_right")
 
 	try_move(input * current_physics.speed, delta)
-	body.move_and_slide()
 
-func jump() -> void:
-	if not body.is_on_floor(): return
+func jump(must_be_on_floor: bool = true) -> void:
 	body.velocity.y = jump_force
+	jumped.emit()
 
 func try_move(move: float, delta: float):
 	var dir = sign(move if velocity.x == 0.0 else velocity.x)
