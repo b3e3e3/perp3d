@@ -5,6 +5,12 @@
 [ext_resource type="Script" uid="uid://dgqjt4uf6xits" path="res://player/transition_area.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://cr0o8hm3dl2ff" path="res://player/glomp_area.gd" id="4_yw30f"]
 [ext_resource type="Script" uid="uid://dufb3yy1op0fu" path="res://events/event_queue_observer.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://cf4u6tg1bgnhu" path="res://state/state_machine.gd" id="6_boad6"]
+[ext_resource type="Script" uid="uid://c4bgpmubmyx5w" path="res://player/state/idle_state.gd" id="7_rgyib"]
+[ext_resource type="Script" uid="uid://c3p2xn0268bgc" path="res://player/state/move_state.gd" id="8_8t03j"]
+[ext_resource type="Script" uid="uid://dk2ssv47q248l" path="res://player/state/jump_state.gd" id="9_2ieo8"]
+[ext_resource type="Script" uid="uid://shc3f84ymu1x" path="res://player/state/fall_state.gd" id="10_ebec5"]
+[ext_resource type="Script" uid="uid://k78m6q3hmd8a" path="res://player/state/glomp_state.gd" id="11_2ieo8"]
 
 [sub_resource type="Resource" id="Resource_57dtn"]
 script = ExtResource("2_g1dw6")
@@ -37,6 +43,15 @@ size = Vector3(0.6, 0.6, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oe0jl"]
 size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="SphereMesh" id="SphereMesh_oe0jl"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uh2c0"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
 
 [node name="Player" type="PathFollow3D" unique_id=2065814620 node_paths=PackedStringArray("body")]
 transform = Transform3D(-4.371114e-08, 0, -0.9999941, 0, 0.99999815, 0, 0.99999434, 0, -4.371113e-08, 0, 0, 0)
@@ -93,6 +108,48 @@ debug_color = Color(1, 0.8666667, 0, 1)
 [node name="EventQueueObserver" type="Node" parent="." unique_id=898088100]
 script = ExtResource("5_qjkh3")
 metadata/_custom_type_script = "uid://dufb3yy1op0fu"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1741306523]
+script = ExtResource("6_boad6")
+metadata/_custom_type_script = "uid://cf4u6tg1bgnhu"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=471442390 node_paths=PackedStringArray("move_state", "idle_state", "jump_state", "glomp_state")]
+script = ExtResource("7_rgyib")
+move_state = NodePath("../Move")
+idle_state = NodePath(".")
+jump_state = NodePath("../Jump")
+glomp_state = NodePath("../Glomp")
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=1808161051 node_paths=PackedStringArray("idle_state", "jump_state", "glomp_state")]
+script = ExtResource("8_8t03j")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+glomp_state = NodePath("../Glomp")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1909096474 node_paths=PackedStringArray("fall_state", "idle_state", "jump_state", "glomp_state")]
+script = ExtResource("9_2ieo8")
+fall_state = NodePath("../Fall")
+idle_state = NodePath("../Idle")
+jump_state = NodePath(".")
+glomp_state = NodePath("../Glomp")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=2044851274 node_paths=PackedStringArray("idle_state", "jump_state", "glomp_state")]
+script = ExtResource("10_ebec5")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+glomp_state = NodePath("../Glomp")
+
+[node name="Glomp" type="Node" parent="StateMachine" unique_id=689751838 node_paths=PackedStringArray("glomp_area", "idle_state", "jump_state", "glomp_state")]
+script = ExtResource("11_2ieo8")
+glomp_area = NodePath("../../PlayerBody/GlompArea")
+idle_state = NodePath("../Idle")
+jump_state = NodePath("../Jump")
+glomp_state = NodePath(".")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=663545669]
+visible = false
+mesh = SubResource("SphereMesh_oe0jl")
+surface_material_override/0 = SubResource("StandardMaterial3D_uh2c0")
 
 [connection signal="jumped" from="." to="PlayerBody/GlompArea" method="_on_player_jumped"]
 [connection signal="path_switched" from="PlayerBody/TransitionDetectorArea" to="." method="_on_path_switched"]

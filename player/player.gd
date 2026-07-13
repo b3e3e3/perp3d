@@ -3,11 +3,6 @@ class_name Player
 
 signal jumped
 
-enum State {
-	NORMAL,
-	GLOMP,
-}
-
 @export var body: CharacterBody3D
 
 @export_category("Physics")
@@ -24,8 +19,6 @@ enum State {
 var collision_margin: float = 0.15
 var velocity: Vector3
 
-var state := State.NORMAL
-
 
 func _ready() -> void:
 	cast.collision_mask = collision_mask
@@ -35,17 +28,6 @@ func _physics_process(delta: float) -> void:
 		current_physics = ground_physics
 	else:
 		current_physics = air_physics
-
-	match state:
-		State.NORMAL:
-			process_gravity(delta)
-			if body.is_on_floor():
-				process_jump(delta)
-			process_movement(delta)
-		State.GLOMP:
-			process_jump(delta)
-			if not velocity.is_zero_approx():
-				state = State.NORMAL
 	
 	body.move_and_slide()
 
@@ -60,16 +42,15 @@ func _on_path_switched(new_path: Path3D):
 	# ).call_deferred()
 	progress = new_progress
 
-func process_jump(_delta: float) -> void:
-	if Input.is_action_just_pressed(&"jump"):
-		jump()
+# func process_jump(_delta: float) -> void:
+# 	if Input.is_action_just_pressed(&"jump"):
+# 		jump()
 
 func process_movement(delta: float)	-> void:
 	var input := Input.get_axis(&"move_left", &"move_right")
-
 	try_move(input * current_physics.speed, delta)
 
-func jump(must_be_on_floor: bool = true) -> void:
+func jump() -> void:
 	body.velocity.y = jump_force
 	jumped.emit()
 
@@ -92,6 +73,7 @@ func try_move(move: float, delta: float):
 	if cast.is_colliding():
 		velocity.x = 0.0
 	
+	# TODO: if the player body is moved, i.e. during a glomp, it becomes desynced with the pathfollow
 	progress += velocity.x * delta
 
 func process_gravity(delta: float) -> void:

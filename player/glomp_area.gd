@@ -1,6 +1,8 @@
 extends Area3D
+class_name GlompArea
 
-signal glomped(what: Node3D)
+signal glomped(what: GlompableArea)
+signal unglomped
 
 @onready var player := owner as Player
 var glomped_area: GlompableArea
@@ -11,23 +13,18 @@ func _on_area_entered(area: Area3D) -> void:
 		return
 	
 	if area is GlompableArea:
-		var glomp := area as GlompableArea
-		glomped_area = glomp
-		glomp.get_glomped(player)
+		glomped_area = area
+		(area as GlompableArea).get_glomped(player)
+		glomped.emit(area)
 
-		# TODO: decouple
-		player.state = Player.State.GLOMP
-		player.body.velocity = Vector3.ZERO
-		player.velocity = Vector3.ZERO
-
-		glomped.emit(glomp)
-
-
-func _on_player_jumped() -> void:
+func unglomp() -> void:
 	if not glomped_area:
 		return
 	print("Unglomped %s" % [glomped_area.name])
 	glomped_area.unglomp()
 	glomped_area = null
+	unglomped.emit()
+
+func _on_player_jumped() -> void:
+	unglomp()
 	# TODO: decouple
-	player.state = Player.State.NORMAL
